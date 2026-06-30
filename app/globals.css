@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #1a2b4a;
+  --accent: #2e5c8a;
+  --alert: #c0392b;
+  --warning: #b8860b;
+  --safe: #1e7a46;
+  --lightblue: #eaf1f8;
+  --offwhite: #f5f8fc;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--offwhite);
+  color: #222222;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Visible focus rings for keyboard users (Section 8.4). */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preference (Section 8.4). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet container must have an explicit height to render. */
+.leaflet-container {
+  width: 100%;
+  font: inherit;
+}
+
+/* Reusable component classes. */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-accent px-6 text-white font-semibold min-h-tap transition-colors hover:bg-navy focus-visible:bg-navy disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border-2 border-accent px-6 text-accent font-semibold min-h-tap transition-colors hover:bg-lightblue;
+  }
+  .card {
+    @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-lightblue;
+  }
+  .field-label {
+    @apply block text-sm font-semibold text-navy mb-1;
+  }
+  .text-input {
+    @apply w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:border-accent focus:ring-2 focus:ring-accent/30;
+  }
+}
+
+/* Print styles for the QR poster (Section 6.5). */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .poster-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100%;
+    height: 100vh;
+  }
+}

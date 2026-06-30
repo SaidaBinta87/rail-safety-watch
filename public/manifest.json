@@ -1,0 +1,17 @@
+{
+  "name": "Rail Safety Watch",
+  "short_name": "RailSafety",
+  "description": "Report stone-throwing incidents on the Dhaka–Cox's Bazar railway route.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F8FC",
+  "theme_color": "#1A2B4A",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
