@@ -17,11 +17,54 @@ const bangla = Noto_Sans_Bengali({
   display: 'swap',
 });
 
+// Absolute base for share-card URLs. Vercel exposes the production domain at
+// build time; NEXT_PUBLIC_SITE_URL overrides it for a custom domain.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000');
+
+const TITLE = 'Rail Safety Watch — রেল সেফটি ওয়াচ';
+const DESCRIPTION =
+  'Crowdsourced stone-throwing incident reporting for the Dhaka–Cox’s Bazar railway route.';
+
 export const metadata: Metadata = {
-  title: 'Rail Safety Watch — রেল সেফটি ওয়াচ',
-  description:
-    'Crowdsourced stone-throwing incident reporting for the Dhaka–Cox’s Bazar railway route.',
+  metadataBase: new URL(siteUrl),
+  title: TITLE,
+  description: DESCRIPTION,
+  applicationName: 'Rail Safety Watch',
   manifest: '/manifest.json',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Rail Safety Watch',
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: 'bn_BD',
+    alternateLocale: ['en_US'],
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Rail Safety Watch — রেল সেফটি ওয়াচ',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/og-image.png'],
+  },
 };
 
 export const viewport: Viewport = {

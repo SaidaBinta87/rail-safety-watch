@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/components/LanguageProvider';
 import LanguageToggle from '@/components/LanguageToggle';
+import { LogoMark } from '@/components/Logo';
 import { StringKey } from '@/lib/i18n';
 
 const NAV: { href: string; key: StringKey }[] = [
@@ -24,9 +25,14 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-[1000] bg-navy text-white shadow-md">
       <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-bold">
-          <span aria-hidden className="text-xl">🚆</span>
-          <span className="text-lg leading-tight">{tr('appName')}</span>
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <LogoMark size={30} className="shrink-0" />
+          <span className="text-lg font-semibold leading-tight tracking-tight">
+            {tr('appName')}
+          </span>
         </Link>
 
         <nav

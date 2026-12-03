@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { useLanguage } from '@/components/LanguageProvider';
+import { LogoMark } from '@/components/Logo';
 
 export default function PosterPage() {
   const { tr } = useLanguage();
@@ -29,14 +30,32 @@ export default function PosterPage() {
   return (
     <div className="px-4 py-6">
       <div className="no-print mb-4 flex justify-end">
-        <button onClick={() => window.print()} className="btn-primary">
-          🖨️ {tr('posterPrint')}
+        <button onClick={() => window.print()} className="btn-primary gap-2">
+          <svg
+            aria-hidden
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M6 9V3h12v6" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" rx="1" />
+          </svg>
+          {tr('posterPrint')}
         </button>
       </div>
 
       {/* A4-ish poster sheet */}
       <div className="poster-sheet mx-auto flex max-w-[210mm] flex-col items-center rounded-2xl bg-white p-10 text-center shadow ring-1 ring-lightblue">
-        <div className="text-2xl font-bold text-accent">🚆 {tr('appName')}</div>
+        <div className="flex items-center gap-3 text-2xl font-bold tracking-tight text-navy">
+          <LogoMark size={48} shield="#1A2B4A" track="#FFFFFF" />
+          <span>{tr('appName')}</span>
+        </div>
 
         <h1 className="mt-6 text-4xl font-extrabold leading-tight text-navy">
           {tr('posterHeadingBn')}
