@@ -53,21 +53,18 @@ create index if not exists idx_incidents_geom       on public.incidents using gi
 create index if not exists idx_incidents_iphash     on public.incidents (source_ip_hash, created_at);
 
 -- 5. Row Level Security
+-- RLS is ON with NO policies for anon/authenticated: the browser (anon key)
+-- cannot read or write the base table at all. All inserts go through
+-- POST /api/incidents (service role, rate-limited, status forced 'pending'),
+-- and all public reads go through the column-safe view below.
+--
+-- (Earlier versions granted anon SELECT on approved rows of the base table,
+-- which exposed reporter_contact via the REST API. Those policies are dropped.)
 alter table public.incidents enable row level security;
 
--- Anyone may submit a report (insert), but only as 'pending'
 drop policy if exists "public can insert pending" on public.incidents;
-create policy "public can insert pending"
-  on public.incidents for insert
-  to anon
-  with check (status = 'pending');
-
--- Anyone may read ONLY approved rows (column safety handled by the view below)
 drop policy if exists "public can read approved" on public.incidents;
-create policy "public can read approved"
-  on public.incidents for select
-  to anon
-  using (status = 'approved');
+revoke all on public.incidents from anon, authenticated;
 
 -- =============================================================================
 -- 4.2 Public view (hides private columns)
@@ -75,7 +72,8 @@ create policy "public can read approved"
 -- visible. The public API reads this view, never the base table, so
 -- reporter_contact and source_ip_hash can never leak.
 -- =============================================================================
-create or replace view public.incidents_public as
+create or replace view public.incidents_public
+  with (security_invoker = false) as   -- runs as owner, so anon needs no base-table access
   select id, occurred_at, lat, lng, location_text,
          train_name, train_direction, severity, injury_desc, photo_url
   from public.incidents
@@ -88,9 +86,13 @@ grant select on public.incidents_public to anon;
 -- Creates a public bucket named 'incident-photos' and allows anonymous uploads.
 -- Images are compressed client-side (max ~1280px, JPEG ~0.7) before upload.
 -- =============================================================================
-insert into storage.buckets (id, name, public)
-values ('incident-photos', 'incident-photos', true)
-on conflict (id) do nothing;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('incident-photos', 'incident-photos', true, 5242880,
+        array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update
+  set public = excluded.public,
+      file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
 
 -- Allow anonymous uploads into the incident-photos bucket
 drop policy if exists "anon can upload incident photos" on storage.objects;
