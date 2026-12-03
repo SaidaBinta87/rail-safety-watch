@@ -150,6 +150,10 @@ Open [http://localhost:3000](http://localhost:3000).
 5. Open `/poster`, print it, and display the QR code at stations. It points at your
    live `/report` URL.
 
+> **Keep-alive:** Supabase pauses free projects after 7 days without activity.
+> `vercel.json` defines a daily Vercel Cron job that calls `GET /api/incidents`
+> (one small read of the public view), which keeps the project active.
+
 ### Final verification checklist
 
 - [ ] A report submitted from a phone appears in `/admin` as pending.
