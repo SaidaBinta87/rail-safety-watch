@@ -3,6 +3,7 @@ import { Inter, Noto_Sans_Bengali } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import Header from '@/components/Header';
+import { siteUrl } from '@/lib/siteUrl';
 
 // Clean sans for English/Latin; strong Bangla support via Noto Sans Bengali.
 const inter = Inter({
@@ -16,14 +17,6 @@ const bangla = Noto_Sans_Bengali({
   variable: '--font-bangla',
   display: 'swap',
 });
-
-// Absolute base for share-card URLs. Vercel exposes the production domain at
-// build time; NEXT_PUBLIC_SITE_URL overrides it for a custom domain.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'http://localhost:3000');
 
 const TITLE = 'Rail Safety Watch — রেল সেফটি ওয়াচ';
 const DESCRIPTION =
